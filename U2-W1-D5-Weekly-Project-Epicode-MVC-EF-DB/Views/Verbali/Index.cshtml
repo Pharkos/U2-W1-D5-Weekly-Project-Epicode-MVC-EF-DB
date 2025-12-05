@@ -1,0 +1,29 @@
+﻿@model List<VerbaleViewModel>
+
+@{
+    ViewBag.Title = "Verbali - Elenco";
+}
+
+<h1>Elenco dei Verbali Registrati</h1>
+<hr />
+
+@if (Model.Count == 0)
+{
+    <h3>Non ci sono verbali registrati</h3>
+}
+else
+{
+    @foreach (VerbaleViewModel v in Model)
+    {
+        <div class="card mb-3 p-3">
+            <h4>Trasgressore: @v.TrasgressoreNome @v.TrasgressoreCognome</h4>
+            <p><strong>CF:</strong> @v.TrasgressoreCF</p>
+            <p><strong>Violazione:</strong> @v.ViolazioneDescrizione</p>
+            <p><strong>Data Violazione:</strong> @v.DataViolazione.ToString("dd/MM/yyyy")</p>
+            <p><strong>Indirizzo Violazione:</strong> @v.IndirizzoViolazione</p>
+            <p><strong>Agente:</strong> @v.NominativoAgente</p>
+            <p><strong>Importo:</strong> €@v.Importo</p>
+            <p><strong>Punti decurtati:</strong> @v.DecurtamentoPunti</p>
+        </div>
+    }
+}
